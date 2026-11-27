@@ -1,0 +1,8 @@
+web/data/
+web/assets/
+*.mfa
+Images/
+Sounds/
+Packed Data/
+__pycache__/
+*.pyc

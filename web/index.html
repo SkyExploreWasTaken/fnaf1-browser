@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FNAF 1 – browser port</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Consolas, monospace; }
+  #wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  #screen { width: min(100vw, calc(100vh * 16 / 9)); height: auto; aspect-ratio: 16 / 9; image-rendering: auto; display: block; }
+  #start { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: 28px; cursor: default; z-index: 20; }
+  #start.ready { cursor: pointer; color: #fff; }
+  #overlay { position: fixed; top: 10px; right: 10px; z-index: 10; width: 270px; padding: 10px 12px; color: #ddd;
+             background: rgba(10, 10, 14, .82); border: 1px solid #444; border-radius: 6px; font-size: 13px; user-select: none; }
+  #overlay.hidden { display: none; }
+  #overlay .row { display: flex; gap: 6px; justify-content: space-between; align-items: center; margin: 6px 0; }
+  #overlay input[type=range] { width: 100%; }
+  #overlay button { flex: 1; background: #222; color: #ddd; border: 1px solid #555; border-radius: 4px; padding: 3px 0; font: inherit; cursor: pointer; }
+  #overlay button.on { background: #3a5a8a; border-color: #6a8aca; color: #fff; }
+  #overlay #ov-label { font-size: 16px; color: #fff; }
+  #overlay #ov-readout { margin-top: 6px; line-height: 1.45; color: #bbb; }
+  #overlay .hint { margin-top: 6px; color: #777; font-size: 11px; }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="screen" width="1280" height="720"></canvas></div>
+<div id="start"><span id="status">Loading…</span></div>
+<div id="overlay"></div>
+<script src="js/fusion.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
